@@ -171,7 +171,7 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cons
 window.observeReveal=()=>document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
 observeReveal();
 
-/* the product card (cardHTML) lives with the catalogue in products.js, so the build script writes the same markup */
+/* the price list rows (rowHTML, rowsHTML, groupHTML) live with the catalogue in products.js, so the build script writes the same markup */
 })();
 
 /* scroll progress: [data-sp="pin"] gets --p from 0 to 1 while its first child is stuck (sticky),

@@ -130,11 +130,13 @@ window.productPath=p=>PRODUCTS.some(x=>x.id===p.id)?'product-'+p.id:'product?id=
 window.productHome=p=>PRODUCTS.find(x=>x.id===p.id)||PRODUCTS.find(x=>x.id===p.id.replace(/-\d+$/,''))||p;
 
 /* product card, shared by home, shop, category and product pages: text only, no picture */
-window.cardHTML=p=>`<article class="pcard rv" data-cat="${p.cat}">
-  <div class="pcard__top"><span class="pcard__cat">${CATS[p.cat].name}</span>${p.tag?`<span class="pcard__tag">${p.tag}</span>`:''}</div>
-  <a class="pcard__name" href="${productPath(p)}">${p.name}</a><p class="pcard__spec">${p.spec}</p>
-  <div class="pcard__row">${p.price!=null?`<span class="price"><b class="num">${fmt(gross(p.price))}</b><small>${unitOf(p)}, כולל מע״מ</small></span>`:`<span class="price price--ask"><b>מחיר לפי דגם</b><small>נשלח הצעה</small></span>`}
-  <button class="add" type="button" data-add="${p.id}" aria-label="הוספה לסל: ${p.name}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>הוספה לסל</button></div></article>`;
+/* the price list: each product is one row (name and line on one side, price and a round add button on the other),
+   in two columns that read down, under a category heading. VAT is said once per list, beside the item count.
+   The add button's last child is the hidden word that site.js swaps for "נוסף" while the button turns red. */
+const PLUS='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+window.rowHTML=p=>`<li class="pl-row"><div><p class="pl-name"><a href="${productPath(p)}">${p.name}</a>${p.tag?`<span class="pl-tag">${p.tag}</span>`:''}</p><p class="pl-spec">${p.spec}</p></div>${p.price!=null?`<span class="pl-pr"><b class="num">${fmt(gross(p.price))}</b><small>${unitOf(p)}</small></span>`:`<span class="pl-pr pl-pr--ask"><b>מחיר לפי דגם</b><small>נשלח הצעה</small></span>`}<button class="add add--o" type="button" data-add="${p.id}" aria-label="הוספה לסל: ${p.name}">${PLUS}<span class="sr">הוספה</span></button></li>`;
+window.rowsHTML=list=>`<ul class="pl-rows" role="list" style="--rows:${Math.ceil(list.length/2)}">${list.map(rowHTML).join('')}</ul>`;
+window.groupHTML=(k,list,title)=>`<section class="pl-grp rv" aria-labelledby="g-${k}"><div class="pl-head"><div><h2 id="g-${k}">${title||CATS[k].name}</h2><p>${CATS[k].desc}</p></div><span class="pl-n">${list.length} פריטים · כולל מע״מ</span></div>${rowsHTML(list)}</section>`;
 
 /* the product page, written the same way in the browser and by the build script */
 window.productMeta=p=>{
@@ -190,7 +192,7 @@ window.relatedHTML=p=>{
   const ids=PAIRS[home.id]||(home.cat==='strip'?['driver','profile-7','profile-15',...PRODUCTS.filter(x=>x.cat==='strip').map(x=>x.id)]
     :home.cat==='profile'?['strip-14-4-180','strip-9-6',/-rec$/.test(home.id)?'clip-steel':'driver','driver',...PRODUCTS.filter(x=>x.cat==='profile').map(x=>x.id)]
     :PRODUCTS.filter(x=>x.cat==='acc').map(x=>x.id));
-  return [...new Set(ids)].filter(id=>id!==home.id).map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean).slice(0,4).map(cardHTML).join('');
+  return rowsHTML([...new Set(ids)].filter(id=>id!==home.id).map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean).slice(0,4));
 };
 
 /* real Google reviews (5.0 from 7 reviews) */

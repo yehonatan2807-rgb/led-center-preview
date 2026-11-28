@@ -207,7 +207,7 @@ html.intro-go .show__bar,html.intro-go .show__now--top{animation:in-up .8s 1.35s
   .consult__clients{margin-bottom:22px}
   .shop{padding-block:40px}
   .cat{min-height:0}
-  #popular .pcard__spec{display:none}
+  #popular .pl-row{padding:12px 0}
 }
 /* below 1400px the page's side margin is narrower than the floating WhatsApp and accessibility buttons,
    so the hero's controls rise above them */
@@ -400,7 +400,7 @@ html.a11y-still .steps li h3,html.a11y-still .steps li p{opacity:1!important}
       </div>
       <div class="shop__pop">
         <h3 id="pop-h" class="shop__h rv">הנמכרים ביותר</h3>
-        <div class="pgrid" id="popular"></div>
+        <div id="popular"></div>
       </div>
     </div>
   </section>
@@ -490,7 +490,7 @@ html.a11y-still .steps li h3,html.a11y-still .steps li p{opacity:1!important}
 document.querySelectorAll('[data-cat-count]').forEach(e=>{const k=e.dataset.catCount;e.textContent=PRODUCTS.filter(p=>p.cat===k).length+(k==='acc'?' פריטים':' דגמים')});
 /* each category's lowest price, including VAT */
 document.querySelectorAll('[data-cat-from]').forEach(e=>{const ps=PRODUCTS.filter(p=>p.cat===e.dataset.catFrom&&p.price!=null).map(p=>gross(p.price));if(ps.length)e.textContent=fmt(Math.min(...ps))});
-document.getElementById('popular').innerHTML=['strip-14-4-180','strip-28-samsung','profile-skinny-60','profile-corner'].map(id=>cardHTML(findProduct(id))).join('');
+document.getElementById('popular').innerHTML=rowsHTML(['strip-14-4-180','strip-28-samsung','profile-skinny-60','profile-corner'].map(findProduct));
 reviewsRow(document.getElementById('reviews'));
 clientsRow(document.getElementById('clients'));
 document.querySelector('.stars-host').innerHTML=STARS;

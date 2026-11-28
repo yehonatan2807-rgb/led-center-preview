@@ -65,8 +65,9 @@
   .ab-facts dl > div:nth-child(3){border-inline-start:0;padding-inline-start:0}
   .ab-facts dl > div:nth-child(n+3){border-top:1px solid var(--line)}
   .story{grid-template-columns:1fr}
-  /* Hebrew letters are shorter than Latin capitals: the middle of their body sits .47 of the size below the line top */
-  .ab-hero .duo__text{margin-top:calc(-1 * (2.27rem + .47 * var(--gs)))}
+  /* the photo's edge runs just under the letter י (its foot is .5235 of the size below the line top, measured in Heebo 800),
+     so the short י stays whole on the photo and leaves no small dark stub below the edge; the tall letters are still cut near their middle (.47) */
+  .ab-hero .duo__text{margin-top:calc(-1 * (2.27rem + .54 * var(--gs)))}
 }
 @media (max-width:639px){
   .ab-hero__act .btn,.ab-close__act .btn{flex:1 1 100%}
