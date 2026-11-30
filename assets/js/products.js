@@ -195,11 +195,12 @@ window.relatedHTML=p=>{
   return rowsHTML([...new Set(ids)].filter(id=>id!==home.id).map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean).slice(0,4));
 };
 
-/* real Google reviews (5.0 from 7 reviews) */
+/* real Google reviews (5.0 from 7 reviews), word for word as on Google; only the spacing before punctuation is tidied.
+   Checked against the Google listing on 29.11.2026. Do not edit the wording (Consumer Protection Authority, online reviews). */
 window.REVIEWS=[
-  {n:'שני פ.',  t:'שירות אדיב, מקצועי ומסור. מצאנו בחנות שנאי למנורה, שלא היה בשום חנות חשמל אחרת. מומלץ בחום.'},
-  {n:'אורלי א.',t:'שירות מקצועי ביותר. צוות יסודי ומקצועי, שנתן לנו הרבה טיפים חשובים. ממליצים בחום.'},
-  {n:'אדגר א.', t:'חנות מושלמת לתאורת לד, עם סדנה בתוך החנות שנותנת פתרונות לבעיות בתאורת לד. שירות מהיר ואדיב.'}
+  {n:'שני פ.',  t:'שרות אדיב, מקצועי ומסור! מצאנו בחנות שנאי עבור מנורה שלא היה קיים בשום חנות חשמל, מומלץ בחום!!!'},
+  {n:'אורלי א.',t:'שירות מקצועי ביותר. צוות יסודי ומקצועי. נתנו לנו הרבה טיפים חשובים. ממליצים בחום'},
+  {n:'גל ב.',   t:'מוצרים איכותיים. שירות אדיב ומתחשב.'}
 ];
 window.STARS='<span class="stars" role="img" aria-label="דירוג 5 מתוך 5">'+'<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z"/></svg>'.repeat(5)+'</span>';
 window.reviewHTML=r=>`<figure class="review rv">${STARS}<p>${r.t}</p><footer><span>${r.n}</span><span>ביקורת בגוגל</span></footer></figure>`;

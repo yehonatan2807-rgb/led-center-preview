@@ -203,6 +203,7 @@ h1,h2{font-weight:700}
 .input,.select,.textarea{height:48px;border:1px solid var(--field);border-radius:var(--r);background:var(--card);padding:0 14px;font-size:1rem;transition:border-color .2s}
 .textarea{height:auto;min-height:120px;padding:12px 14px;resize:vertical}
 .input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--ink)}
+.input:focus-visible,.select:focus-visible,.textarea:focus-visible{box-shadow:0 0 0 2px var(--ink)} /* a clear focus ring for keyboard users (IS 5568 / WCAG 2.4.7) */
 .field__err{font-size:0.8125rem;color:var(--red-ink)}
 
 /* reviews */

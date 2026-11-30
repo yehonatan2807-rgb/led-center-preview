@@ -59,7 +59,7 @@ document.body.insertAdjacentHTML('beforeend',`
   <div class="drawer__foot">
     <div class="sum sum--t"><span>סה״כ כולל מע״מ</span><span class="num" id="cart-tot">0 ₪</span></div>
     <a class="btn btn--wa" id="cart-send" href="#" target="_blank" rel="noopener">${ic.wa}שליחת ההזמנה בוואטסאפ</a>
-    <p>ההזמנה נשלחת ליהודה לאישור מלאי ומחיר. התשלום והאיסוף בחנות או במשלוח בתיאום.</p>
+    <p>ההזמנה נשלחת ליהודה לאישור מלאי ומחיר. התשלום והאיסוף בחנות או במשלוח בתיאום. <a href="terms" style="text-decoration:underline">תקנון, ביטול ופרטיות</a></p>
   </div>
 </aside>
 <div role="complementary" aria-label="קיצורים: וואטסאפ ונגישות">
